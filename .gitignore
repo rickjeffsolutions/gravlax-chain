@@ -1,0 +1,94 @@
+# gravlax-chain .gitignore
+# started this at like 11pm, its now 2am, Mikkel keeps asking why CI is broken
+# IT IS BROKEN BECAUSE SOMEONE (lars) pushed node_modules AGAIN
+
+# --- node / js garbage ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.yarn/
+dist/
+build/
+.next/
+.cache/
+coverage/
+
+# --- python stuff ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+*.pyc
+.pytest_cache/
+
+# --- environment / secrets ---
+# PLEASE. FOR THE LOVE OF GOD.
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+secrets.json
+config.local.js
+# TODO: write a pre-commit hook so Fatima stops committing .env.production
+# blocked since January, ticket CR-2291, nobody cares apparently
+
+# --- THE SIGNING KEYS ---
+# ok so. there is a branch called oops-temp-DO-NOT-MERGE
+# the keys on that branch are NOT valid anymore (rotated them, don't panic)
+# but just in case anyone tries to be clever:
+*.pem
+*.key
+*.p12
+*.pfx
+private/
+signing_keys/
+validator_keys/
+node_identity/
+# specifically these, because apparently globbing wasn't enough last time
+gravlax_validator_private.key
+chain_signing_ed25519.pem
+fjord_node_identity_*.key
+# 不要问我为什么这里有三个不同格式 — Bjorn decided to "experiment"
+
+# --- blockchain / chain data ---
+.chaindata/
+keystore/
+geth/
+.ethereum/
+ledger_state/
+blocks_local/
+# the full sync data is 40gb do NOT commit this
+snapshot_*.bin
+
+# --- IDE / editor trash ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# Анна, пожалуйста, добавь .idea в свой глобальный gitignore
+# I have asked three times
+
+# --- test / temp ---
+*.log
+tmp/
+temp/
+.temp/
+test_output/
+*.tmp
+# JIRA-8827 — integration test leaves 'smoked_fish_test_block_*.json' everywhere
+smoked_fish_test_block_*.json
+
+# --- misc ---
+*.bak
+*.orig
+.history/
